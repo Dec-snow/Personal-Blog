@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4e9da" />
+    <title>房间没有找到 · NEKO ROOM</title>
+    <style>
+      :root {
+        color: #5d493b;
+        background: #f2e8d8;
+        font-family: 'Songti SC', 'STSong', 'SimSun', serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+        background:
+          radial-gradient(ellipse at 15% 12%, rgba(255, 255, 255, 0.9), transparent 36%),
+          linear-gradient(132deg, #f9f3e9, #efdfcc);
+        place-items: center;
+      }
+      main {
+        width: min(100%, 520px);
+        padding: 42px 34px;
+        border: 1px solid rgba(112, 83, 56, 0.16);
+        border-radius: 26px;
+        background: rgba(255, 250, 240, 0.6);
+        box-shadow: 0 26px 60px -40px rgba(83, 59, 39, 0.5);
+        text-align: center;
+      }
+      span { color: #a28b75; font: 10px/1.4 Georgia, serif; letter-spacing: 0.18em; }
+      h1 { margin: 20px 0 0; font-size: clamp(36px, 8vw, 58px); font-weight: 500; letter-spacing: 0.04em; }
+      p { margin: 16px 0 0; color: rgba(93, 73, 59, 0.62); font-size: 13px; line-height: 1.9; }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin-top: 28px;
+        padding: 0 20px;
+        border-radius: 999px;
+        color: #fffaf0;
+        background: #687d6b;
+        font-size: 12px;
+        text-decoration: none;
+      }
+      a:focus-visible { outline: 2px solid #526658; outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span>NEKO ROOM · 404</span>
+      <h1>这间房还没有灯。</h1>
+      <p>链接可能已经搬走了。回到门厅，猫咪还在窗边等你。</p>
+      <a href="./">回到 NEKO ROOM</a>
+    </main>
+  </body>
+</html>

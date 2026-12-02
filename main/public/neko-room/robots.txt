@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# The game is a standalone static site. If hosted under /neko-room/,
+# serve this file at /neko-room/robots.txt as well.

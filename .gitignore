@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 dist/
 public/
 !main/public/
@@ -8,6 +8,8 @@ main/public/**
 !main/public/assets/moments/**
 !main/public/showcase/
 !main/public/showcase/**
+!main/public/neko-room/
+!main/public/neko-room/**
 !main/public/web/
 !main/public/web/**
 !main/public/manifest.webmanifest
@@ -35,3 +37,4 @@ acg-api/.env
 
 # Build artifacts
 main/blog-dist.zip
+
