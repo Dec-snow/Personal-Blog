@@ -1,0 +1,21 @@
+# 养息 · 个人健康手账（静态子路径部署）
+location = /yangxi {
+    return 301 /yangxi/;
+}
+
+location ^~ /yangxi/assets/ {
+    root /var/www;
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+    try_files $uri =404;
+}
+
+location = /yangxi/index.html {
+    root /var/www;
+    add_header Cache-Control "no-cache, no-store, must-revalidate";
+}
+
+location ^~ /yangxi/ {
+    root /var/www;
+    try_files $uri $uri/ /yangxi/index.html;
+}
