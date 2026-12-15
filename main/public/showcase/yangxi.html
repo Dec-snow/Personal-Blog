@@ -1,0 +1,202 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>养息 · 个人健康手账</title>
+<meta name="description" content="养息是一本本地优先的个人健康手账：记录饮食、运动、睡眠、饮水和鼻炎，查看趋势，按需和 AI 聊聊自己的记录。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fff8f1;
+    --cream: #fffaf3;
+    --ink: #241322;
+    --ink-2: #5f4b52;
+    --ink-3: #8a7680;
+    --rose: #ff8fab;
+    --rose-deep: #b76e79;
+    --forest: #1f4036;
+    --line: rgba(36, 19, 34, 0.1);
+    --display: "Ma Shan Zheng", "PingFang SC", serif;
+    --soft: "ZCOOL XiaoWei", "PingFang SC", serif;
+    --body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--body);
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255, 143, 171, 0.18), transparent 30%),
+      radial-gradient(circle at 90% 20%, rgba(124, 92, 255, 0.09), transparent 26%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.25rem 4rem; }
+  .back {
+    display: inline-flex; align-items: center; gap: .4rem;
+    color: var(--ink-2); text-decoration: none; font-size: 13px; letter-spacing: .08em;
+  }
+  .back:hover { color: var(--rose-deep); }
+  .hero { display: grid; gap: 1.8rem; align-items: center; margin: 3.2rem 0 2.4rem; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.05fr .95fr; gap: 3rem; } }
+  .kicker { margin: 0; font-size: 11px; letter-spacing: .32em; color: var(--ink-3); font-weight: 700; }
+  h1 {
+    margin: .5rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(3.8rem, 9vw, 6.8rem);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: .08em;
+  }
+  .subtitle {
+    margin: 1.2rem 0 0;
+    font-family: var(--soft);
+    font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .lead { max-width: 28rem; margin: 1.2rem 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.85; }
+  .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.3rem; }
+  .tags span {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,143,171,.32);
+    background: rgba(255,255,255,.62); color: var(--rose-deep); font-size: 10px; letter-spacing: .1em; font-weight: 700;
+  }
+  .hero-art {
+    position: relative; padding: .65rem; border-radius: 1.6rem;
+    background: rgba(255,255,255,.58); border: 1px solid var(--line);
+    box-shadow: 0 28px 80px rgba(95, 75, 82, .16);
+    transform: rotate(1deg);
+  }
+  .hero-art img { display: block; width: 100%; border-radius: 1.15rem; }
+  .hero-note { margin-top: .8rem; text-align: center; color: var(--ink-3); font-size: 11px; letter-spacing: .08em; }
+  .section { margin-top: 3.6rem; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
+  .section-title { margin: 0; font-family: var(--display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; letter-spacing: .06em; }
+  .section-title .accent { color: var(--rose); }
+  .section-sub { margin: 0; color: var(--ink-3); font-size: 12px; }
+  .features { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .feature { padding: 1.15rem 1.2rem; border: 1px solid var(--line); border-radius: 1.15rem; background: rgba(255,250,243,.8); }
+  .feature .num { color: var(--rose); font-size: 10px; letter-spacing: .22em; font-weight: 700; }
+  .feature h2 { margin: .45rem 0 0; font-family: var(--soft); font-size: 1.15rem; font-weight: 600; letter-spacing: .05em; }
+  .feature p { margin: .45rem 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.75; }
+  .gallery { display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 720px) { .gallery { grid-template-columns: 1.3fr .7fr; } }
+  .shot { margin: 0; padding: .55rem; border: 1px solid var(--line); border-radius: 1.1rem; background: rgba(255,255,255,.62); box-shadow: 0 16px 46px rgba(95,75,82,.09); }
+  .shot img { display: block; width: 100%; border-radius: .8rem; }
+  .shot figcaption { padding: .6rem .3rem .25rem; color: var(--ink-3); font-size: 11px; letter-spacing: .05em; }
+  .shot.tall { max-width: 280px; justify-self: center; }
+  .notes {
+    display: grid; gap: 1.1rem; grid-template-columns: 1fr; padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line); border-radius: 1.2rem; background: rgba(255,250,243,.8);
+  }
+  @media (min-width: 760px) { .notes { grid-template-columns: repeat(2, 1fr); } }
+  .notes h2 { margin: 0; font-family: var(--soft); font-size: 1.1rem; letter-spacing: .05em; }
+  .notes p { margin: .45rem 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.8; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 11px; }
+  .end a { color: var(--rose-deep); text-decoration: none; }
+  .end a:hover { text-decoration: underline; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="/about">← 返回项目展示集</a>
+
+  <section class="hero" aria-labelledby="project-title">
+    <div>
+      <p class="kicker">PROJECT · 06</p>
+      <h1 id="project-title">养息</h1>
+      <p class="subtitle">把每天的身体，<br />收进一本自己的手账。</p>
+      <p class="lead">
+        养息是一本本地优先的个人健康手账：记录饮食、运动、睡眠、饮水和鼻炎，
+        看见真实记录长出来的趋势；需要时，再和 AI 聊聊自己的记录。
+      </p>
+      <div class="tags" aria-label="技术栈">
+        <span>React</span><span>TypeScript</span><span>Vite</span><span>IndexedDB</span><span>Recharts</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="/showcase/assets/yangxi/home.webp" alt="养息今日概览页面" />
+      <p class="hero-note">一本安静的手账，也是一张数据工作台。</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 class="section-title" id="features-title">慢慢<span class="accent">记下</span></h2>
+      <p class="section-sub">数据留在自己的浏览器里，趋势只从真实记录开始。</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <span class="num">01 · DAILY</span>
+        <h2>按自己的节奏记录</h2>
+        <p>饮食状态、运动逐组、睡眠、饮水、体重与鼻炎护理；可以先记录一项，也可以只留一句备注。</p>
+      </article>
+      <article class="feature">
+        <span class="num">02 · FOCUS</span>
+        <h2>只显示关心的方向</h2>
+        <p>体重、饮食、运动、睡眠、饮水、鼻炎 / 呼吸道按需开启；切换关注方向不会删除已有记录。</p>
+      </article>
+      <article class="feature">
+        <span class="num">03 · TRENDS</span>
+        <h2>真实记录长成趋势</h2>
+        <p>体重、运动、睡眠、饮水与鼻部症状曲线，缺失日期不补造数据，周复盘慢慢回看。</p>
+      </article>
+      <article class="feature">
+        <span class="num">04 · AI</span>
+        <h2>需要时再聊两句</h2>
+        <p>AI 助手读取当前范围或全部导入的数据，针对曲线提问；默认关闭，发送前确认范围。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="section-head">
+      <h2 class="section-title" id="gallery-title">翻翻<span class="accent">内页</span></h2>
+      <p class="section-sub">从今天概览、每日记录到数据分析，都是同一本手账。</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="/showcase/assets/yangxi/home.webp" alt="养息今日概览" loading="lazy" />
+        <figcaption>今日概览 · 把计划、记录和近 7 天趋势放在一页里。</figcaption>
+      </figure>
+      <figure class="shot tall">
+        <img src="/showcase/assets/yangxi/mobile.webp" alt="养息移动端首页" loading="lazy" />
+        <figcaption>移动端 · 手机上也能安静记一笔。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/showcase/assets/yangxi/entry.webp" alt="养息每日记录页面" loading="lazy" />
+        <figcaption>每日记录 · 三餐、体重、饮水、睡眠按日期保存。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/showcase/assets/yangxi/analytics.webp" alt="养息数据分析页面" loading="lazy" />
+        <figcaption>数据分析 · 关注方向的图表与每周复盘。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="项目说明">
+    <div class="notes">
+      <div>
+        <h2>本地优先，数据是自己的</h2>
+        <p>全部记录保存在当前浏览器的 IndexedDB 中，不需要账号、不上传云端；可以通过 JSON 完整备份、导入，也可以单独导出 CSV。换设备或清理浏览器前，记得先导出备份。</p>
+      </div>
+      <div>
+        <h2>不是诊断，只是观察</h2>
+        <p>养息不是医疗工具，不做疾病诊断、不推荐药物或剂量。它只帮助你把真实记录放在一起，看见自己的节奏；身体不适时，请咨询专业医生。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <span>养息 · Personal Health Journal · 项目展示</span>
+    <a href="/about">返回项目展示集 ↑</a>
+  </footer>
+</main>
+</body>
+</html>
+

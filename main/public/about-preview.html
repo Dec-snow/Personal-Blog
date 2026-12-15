@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -431,6 +431,9 @@ body::after {
 }
 .project.p-neko .project-cover {
   --cover-bg: linear-gradient(135deg, #f7e4c9 0%, #f3c9b1 46%, #bfd4c0 100%);
+}
+.project.p-yangxi .project-cover {
+  --cover-bg: linear-gradient(135deg, #eef4e8 0%, #e7efe0 48%, #d9e8dc 100%);
 }
 .project.p-soon-1 .project-cover {
   --cover-bg: linear-gradient(135deg, #f5f5f8 0%, #ebebef 100%);
@@ -1279,7 +1282,28 @@ body::after {
           </span>
         </div>
       </a>
-    </div>
+          <a class="project p-real p-yangxi" href="/about/projects/yangxi" target="_blank" rel="noopener">
+        <div class="project-cover">
+          <img class="cover-img" src="/showcase/assets/yangxi-cover.webp" alt="养息" />
+          <span class="project-code">06</span>
+          <span class="project-tag"><span class="pulse"></span>PROJECT</span>
+        </div>
+        <div class="project-info">
+          <h3>养息</h3>
+          <div class="meta">
+            <span>React</span>
+            <span>TypeScript</span>
+            <span>IndexedDB</span>
+            <span>Recharts</span>
+          </div>
+          <p>把三餐、睡眠与心绪收进一本本地手账，数据留在浏览器，趋势慢慢长出来。</p>
+          <span class="arrow">
+            <span>翻开手账</span>
+            <span class="tail">↗</span>
+          </span>
+        </div>
+      </a>
+</div>
   </section>
 
   <!-- 3. 我的网站 -->
@@ -1574,3 +1598,6 @@ body::after {
 </script>
 </body>
 </html>
+
+
+
