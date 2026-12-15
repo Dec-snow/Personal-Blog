@@ -1,14 +1,14 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
 const projectShowcaseLabels = {
   quizcard: "AI QuizCard 成品页",
-  yangxi: "养息项目详情页",
+  yangxi: "养息健康手账",
 };
 
 const projectShowcaseUrls = {
   quizcard: "/showcase/quizcard.html",
-  yangxi: "/showcase/yangxi.html",
+  yangxi: "/yangxi/workouts",
 };
 
 const AboutProjectPage = () => {
@@ -37,3 +37,4 @@ const AboutProjectPage = () => {
 };
 
 export default AboutProjectPage;
+
