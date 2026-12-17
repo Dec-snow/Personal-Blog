@@ -8,6 +8,8 @@ main/public/**
 !main/public/assets/moments/**
 !main/public/showcase/
 !main/public/showcase/**
+!main/public/huiyou/
+!main/public/huiyou/**
 !main/public/neko-room/
 !main/public/neko-room/**
 !main/public/web/
